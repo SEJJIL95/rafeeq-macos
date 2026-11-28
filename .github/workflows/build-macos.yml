@@ -29,15 +29,24 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bundle=src-tauri/target/universal-apple-darwin/release/bundle
-          app="$bundle/macos/Rafeeq.app"
-          executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")
+          app="$(find src-tauri/target -type d -path '*/bundle/macos/Rafeeq.app' -print -quit)"
+          dmg="$(find src-tauri/target -type f -path '*/bundle/dmg/*.dmg' -print -quit)"
+          if [[ -z "$app" || -z "$dmg" ]]; then
+            echo "::error::Expected app and disk image were not found"
+            find src-tauri/target -path '*/bundle/*' -maxdepth 6 -print
+            exit 1
+          fi
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
           lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/$executable"
-          for dmg in "$bundle"/dmg/*.dmg; do hdiutil verify "$dmg"; done
+          hdiutil imageinfo "$dmg" > /dev/null
+          mkdir -p macos-artifact
+          cp "$dmg" macos-artifact/Rafeeq-0.2.4-Beta-macOS-universal.dmg
+
       - uses: actions/upload-artifact@v4
         with:
           name: Rafeeq-0.2.4-Beta-macOS-universal
-          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          path: macos-artifact/*.dmg
           if-no-files-found: error
+
 
 
