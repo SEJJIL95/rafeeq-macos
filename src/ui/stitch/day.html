@@ -1,0 +1,407 @@
+
+<!-- ================= 1. شريط العنوان العلوي (Desktop App Bar / Title Bar) ================= -->
+<header class="w-full bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#ECE5D8] sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 py-2.5 flex items-center justify-between gap-3">
+<!-- Right: Logo & Primary Nav -->
+<div class="flex items-center gap-6">
+<button type="button" class="flex items-center gap-3 group rafeeq-about-logo" aria-label="عن رفيق" title="عن رفيق" aria-haspopup="dialog">
+<img class="rafeeq-header-mark" src="/brand/rafeeq-mark.svg" alt="" width="44" height="44" />
+<div class="flex items-center gap-2"><img class="rafeeq-header-wordmark" src="/brand/Asset-6.svg" alt="رفيق" width="57" height="24" /><span class="text-[10px] font-semibold text-stone-500 bg-stone-100/90 px-2 py-0.5 rounded-md border border-stone-200/60 hidden md:inline">رفيقك للجنة</span></div>
+<span class="rafeeq-logo-tooltip" aria-hidden="true">عن رفيق</span>
+</button>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-1.5 text-xs font-semibold">
+<a class="px-3.5 py-1.5 rounded-xl bg-[#102E26] text-white" href="#">يومك</a>
+<a class="px-3.5 py-1.5 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-[#F2ECE1] transition-colors" href="#">الإحصائيات</a>
+</nav>
+</div>
+<!-- Date, location and settings -->
+<div class="header-context">
+<div id="headerCalendar" class="header-calendar">
+<div><span id="headerHijri"></span><span class="calendar-separator">•</span><span id="headerGregorian"></span></div>
+<span id="headerLocation"></span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold transition-all" title="الإعدادات"><span class="material-symbols-outlined text-[17px] text-stone-600">settings</span><span>الإعدادات</span></button>
+</div>
+</div>
+</header>
+<!-- ================= 2. الشاشة الرئيسية Bento Grid المريحة والمنظمة ================= -->
+<main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex-1 flex flex-col gap-6">
+<!-- Bento Row 1: كرت الصلاة القادمة والوقت (اليمين) + كرت وقفة التأمل (اليسار) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5" data-purpose="top-bento-cards">
+<!-- Right Card: كرت الصلاة القادمة والوقت -->
+<div class="lg:col-span-7 bg-white border border-[#ECE5D8] rounded-3xl p-6 sm:p-7 shadow-card-zen flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -left-12 -top-12 w-48 h-48 bg-emerald-50 rounded-full blur-3xl pointer-events-none opacity-80"></div>
+<div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-5 border-b border-stone-100">
+<!-- Live Countdown -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex w-2.5 h-2.5 rounded-full bg-emerald-700 animate-pulse"></span>
+<span class="text-xs font-semibold text-stone-500">الوقت المتبقي للأذان القادم</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl sm:text-6xl font-black text-[#102E26] tracking-tight tabular-nums" id="countdownClock">23:23</span>
+
+</div>
+</div>
+<!-- Prayer Identifier Block -->
+<div class="flex flex-col sm:items-end">
+<span class="day-next-prayer-label inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100/80 text-[#102E26] text-xs font-bold w-max mb-1.5">
+<span class="material-symbols-outlined text-[15px]">notifications</span>
+              الفريضة القادمة
+            </span>
+<h1 class="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight">صلاة المَغْرِب</h1>
+<div class="flex items-center gap-2 mt-2 text-xs font-medium text-stone-600">
+<span class="day-prayer-time bg-[#F8EFE2] text-[#B86F18] px-2.5 py-0.5 rounded-md font-bold">موعد الأذان: 17:19 م</span>
+<span class="text-stone-300">•</span>
+<span class="text-stone-500">الاستعداد المقترح: 17:10 م</span>
+</div>
+</div>
+</div>
+<!-- Quick Status & Action Link -->
+<div class="relative z-10 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+<div class="flex items-center gap-2 text-stone-600 font-medium">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+<span class="">التهيئة الموصى بها تبدأ بعد <strong class="text-stone-900 font-bold">9 دقائق</strong> لمغادرة العمل بدون استعجال</span>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#eef7f2] hover:bg-[#e3f2e9] text-[#1b3a2f] border border-[#cde3d6] text-sm font-medium transition-all shadow-sm active:scale-95" data-onclick="openPrepModal()"><svg class="w-4 h-4 text-[#2d5a47]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="">ابدأ الاستعداد الآن</span></button>
+</div>
+</div>
+<!-- Left Card: كرت وقفة التأمل اليومية -->
+<div class="lg:col-span-5 bg-gradient-to-br from-[#FAF5EE] to-[#F5ECE0] border border-[#E8DEC\-C] border-[#E8DFD3] rounded-3xl p-6 sm:p-7 shadow-card-zen flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-[#E3D4C0]/70">
+<div class="flex items-center gap-2 text-xs font-bold text-[#B86F18]">
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+<span class="">وقفة تأمل ليومك</span>
+</div>
+<span class="text-[11px] font-semibold text-stone-500">سورة العنكبوت (٤٥)</span>
+</div>
+<div class="py-5 text-center px-2">
+<p class="font-quran text-2xl sm:text-[27px] leading-loose text-stone-900 font-normal">
+            «وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ»
+          </p>
+</div>
+<div class="pt-3 border-t border-[#E3D4C0]/70 flex items-center justify-between text-xs text-stone-600">
+<span class="text-stone-600 text-[10px] font-medium">اترك للشغل نقطة ترجع لها، وللصلاة مساحة تحضر فيها.</span>
+</div>
+</div>
+</section>
+<!-- Bento Row 2: تايملاين الـ 24 ساعة الدقيق والمتوازن -->
+<section class="bg-white border border-[#ECE5D8] rounded-3xl p-6 shadow-card-zen" data-purpose="refined-24h-timeline">
+<!-- Header row for the timeline -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 gap-2">
+<div class="flex items-center gap-2">
+<h2 class="text-base font-extrabold text-stone-900">مخطط اليوم المتوازن (٢٤ ساعة)</h2>
+<span class="text-xs text-stone-400 hidden sm:inline">|</span>
+<p class="text-xs text-stone-500">مساحة واسعة للعمل الحر والتركيز بين الفروض</p>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-4 text-xs font-medium text-stone-600">
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-[#102E26] inline-block"></span>
+            صلوات وسكينة
+          </span>
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-[#B86F18] inline-block"></span>
+            الفريضة الحالية (المغرب)
+          </span>
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-stone-100 border border-stone-300 inline-block"></span>
+            عمل حر وإنتاجية
+          </span>
+</div>
+</div>
+<!-- Linear Time Ruler & Track -->
+<div class="pt-8 pb-3"><!-- Ruler Labels matching RTL 00:00 to 24:00 -->
+<div class="flex justify-between text-[11px] font-semibold text-stone-400 px-2 mb-2 select-none">
+<span class="">00:00</span>
+<span class="">03:00</span>
+<span class="">06:00</span>
+<span class="">09:00</span>
+<span class="">12:00</span>
+<span class="">15:00</span>
+<span class="text-[#B86F18] font-bold">18:00</span>
+<span class="">21:00</span>
+<span class="">24:00</span>
+</div>
+<!-- The 24h Bar Track in RTL order -->
+<div class="relative w-full h-14 bg-stone-100/90 rounded-2xl p-1 flex items-stretch border border-stone-200/90 shadow-inner">
+<!-- Pin Indicator: الآن 17:10 with connecting pin line and dot (positioned at ~71% from right / 17:10 out of 24h) -->
+<div class="absolute -top-7 right-[71%] z-30 pointer-events-none flex flex-col items-center">
+<div class="bg-[#8A4F0D] text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow whitespace-nowrap">
+      الآن 17:10
+    </div>
+<div class="w-0.5 h-7 bg-[#8A4F0D] mt-0.5 flex flex-col justify-end items-center">
+<span class="w-2 h-2 rounded-full bg-[#8A4F0D] -mb-1"></span>
+</div>
+</div>
+<!-- Segment 1: فترة ليلية (Right side: start of 24h from 00:00) -->
+<div class="w-[13%] bg-stone-100 rounded-xl flex items-center justify-center text-xs text-stone-400 font-medium">
+    فترة ليلية
+  </div>
+<!-- Segment 2: الفجر -->
+<div class="w-[6%] bg-[#102E26] text-white rounded-xl mx-0.5 flex flex-col items-center justify-center text-[10px] font-bold">
+<span class="">الفجر</span>
+<span class="text-[9px] text-emerald-200/80">04:30</span>
+</div>
+<!-- Segment 3: عمل مكتبي مركز (مع أيقونة شاشة) -->
+<div class="w-[28%] bg-white rounded-xl mx-0.5 flex items-center justify-center gap-1.5 text-xs text-stone-700 font-semibold shadow-2xs border border-stone-100">
+<span class="">عمل مكتبي مركز</span>
+<span class="material-symbols-outlined text-[15px] text-stone-400">laptop_mac</span>
+</div>
+<!-- Segment 4: الظهر -->
+<div class="w-[6%] bg-[#102E26] text-white rounded-xl mx-0.5 flex flex-col items-center justify-center text-[10px] font-bold">
+<span class="">الظهر</span>
+<span class="text-[9px] text-emerald-200/80">12:05</span>
+</div>
+<!-- Segment 5: مهام إدارية -->
+<div class="w-[11%] bg-white rounded-xl mx-0.5 flex items-center justify-center text-[11px] text-stone-700 font-medium shadow-2xs border border-stone-100">
+    مهام إدارية
+  </div>
+<!-- Segment 6: العصر -->
+<div class="w-[6%] bg-[#102E26] text-white rounded-xl mx-0.5 flex flex-col items-center justify-center text-[10px] font-bold">
+<span class="">العصر</span>
+<span class="text-[9px] text-emerald-200/80">15:14</span>
+</div>
+<!-- Segment 7: إنهاء مهام -->
+<div class="w-[6%] bg-white rounded-xl mx-0.5 flex items-center justify-center text-[10px] text-stone-700 font-medium shadow-2xs border border-stone-100">
+    إنهاء مهام
+  </div>
+<!-- Segment 8: المغرب (Highlighted - Clickable to open readiness modal) -->
+<button class="w-[7%] bg-gradient-to-b from-[#C87E23] to-[#B86F18] text-white rounded-xl mx-0.5 flex flex-col items-center justify-center text-[11px] font-extrabold ring-2 ring-amber-400 ring-offset-1 shadow cursor-pointer hover:brightness-105 active:scale-95 transition-all" data-onclick="openPrepModal()" title="انقر لمعاينة نافذة الاستعداد للمغرب" type="button">
+<span class="">المغرب</span>
+<span class="text-[9px]">17:19</span>
+</button>
+<!-- Segment 9: قراءة / خفيف -->
+<div class="w-[5%] bg-white rounded-xl mx-0.5 flex items-center justify-center text-[10px] text-stone-600 font-medium shadow-2xs border border-stone-100">
+    قراءة
+  </div>
+<!-- Segment 10: العشاء -->
+<div class="w-[6%] bg-[#102E26] text-white rounded-xl mx-0.5 flex flex-col items-center justify-center text-[10px] font-bold">
+<span class="">العشاء</span>
+<span class="text-[9px] text-emerald-200/80">18:40</span>
+</div>
+<!-- Segment 11: راحة / ليل (Left side: end of 24h at 24:00) -->
+<div class="w-[6%] bg-stone-100 rounded-xl flex items-center justify-center text-[11px] text-stone-400 font-medium">
+    راحة
+  </div>
+</div><div class="mt-3.5 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between text-[11px] text-stone-500 font-medium select-none"><div class="flex items-center gap-1.5 text-stone-400"><span class="material-symbols-outlined text-[14px] text-stone-400">timelapse</span><span class="">الفواصل الزمنية بين الصلوات:</span></div><div class="flex flex-wrap items-center gap-2 sm:gap-3"><div class="inline-flex items-center gap-1 bg-stone-50 border border-stone-200/80 px-2 py-0.5 rounded-md"><span class="text-stone-400 text-[10px]">الفجر ⟵ الظهر</span><span class="font-bold text-stone-700">٧ س ٣٥ د</span><span class="text-stone-400 text-[10px] hidden sm:inline">(عمل مركز)</span></div><span class="text-stone-300 hidden sm:inline">•</span><div class="inline-flex items-center gap-1 bg-stone-50 border border-stone-200/80 px-2 py-0.5 rounded-md"><span class="text-stone-400 text-[10px]">الظهر ⟵ العصر</span><span class="font-bold text-stone-700">٣ س ٩ د</span></div><span class="text-stone-300 hidden sm:inline">•</span><div class="inline-flex items-center gap-1 bg-amber-50/80 border border-amber-200/70 px-2 py-0.5 rounded-md"><span class="text-amber-800 text-[10px]">العصر ⟵ المغرب</span><span class="font-bold text-amber-900">٢ س ٥ د</span></div><span class="text-stone-300 hidden sm:inline">•</span><div class="inline-flex items-center gap-1 bg-stone-50 border border-stone-200/80 px-2 py-0.5 rounded-md"><span class="text-stone-400 text-[10px]">المغرب ⟵ العشاء</span><span class="font-bold text-stone-700">١ س ٢١ د</span></div><span class="text-stone-300 hidden sm:inline">•</span><div class="inline-flex items-center gap-1 bg-stone-50 border border-stone-200/80 px-2 py-0.5 rounded-md"><span class="text-stone-400 text-[10px]">العشاء ⟵ الفجر</span><span class="font-bold text-stone-700">٩ س ٥٠ د</span><span class="text-stone-400 text-[10px] hidden sm:inline">(راحة وليل)</span></div></div></div></div>
+</section>
+<!-- Bento Row 3: مسار الذهاب والعودة للمسجد (الـ 5 محطات الأفقية) -->
+<section class="bg-white border border-[#ECE5D8] rounded-3xl p-6 shadow-card-zen" data-purpose="mosque-route-journey">
+<!-- Section Header with Total Reserved Time Badge -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-stone-100 gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-emerald-50 text-[#102E26] flex items-center justify-center border border-emerald-100/90">
+<span class="material-symbols-outlined text-[22px]">directions_walk</span>
+</div>
+<div>
+<h3 class="font-extrabold text-base text-stone-900">مسار الذهاب للمسجد والعودة</h3>
+<p class="text-xs text-stone-500">مسجد الشهداء الكبير • مسافة ٨ دقائق مشياً مطمئناً</p>
+</div>
+</div>
+<!-- Distinct Total Reserved Time Badge -->
+<div class="inline-flex items-center gap-2 bg-[#F8EFE2] border border-[#E5D2BA] px-4 py-2 rounded-2xl text-xs font-bold text-[#8A4F0D] self-start sm:self-auto shadow-2xs">
+<span class="material-symbols-outlined text-[18px] text-[#B86F18]">schedule</span>
+<span class="">المدة الكلية المحجوزة: 61 دقيقة</span>
+<span class="text-[11px] text-stone-500 font-normal hidden md:inline">(تشمل التهيئة، المشي، الصلاة والعودة)</span>
+</div>
+</div>
+<!-- The 5 Connected Stations -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-3 pt-5">
+<!-- 1. التهيئة والوضوء -->
+<div class="bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-4 flex flex-col justify-between hover:border-[#102E26]/40 transition group">
+<div>
+<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-[#102E26] text-white text-xs font-extrabold flex items-center justify-center">١</span><div class="w-6 h-6 rounded-lg bg-emerald-50 text-[#102E26] flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.5c-4.418 0-8-3.358-8-7.5C4 9.5 12 2.5 12 2.5s8 7 8 11.5c0 4.142-3.582 7.5-8 7.5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5c0 2 1.5 3 2.5 3"></path></svg></div></div><span class="text-xs font-extrabold text-[#102E26]">17:19 م</span></div>
+<h4 class="font-bold text-sm text-stone-900 mb-1">التهيئة والوضوء</h4>
+<p class="text-xs text-stone-600 leading-relaxed">
+              حفظ الملفات النشطة والاستعداد الذهني لقطع الانشغال الدنيوي.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-[11px] font-semibold text-[#102E26]">
+<span class="">استراحة العمل</span>
+<span class="text-stone-400">٥ دقائق</span>
+</div>
+</div>
+<!-- 2. الخروج من المكتب -->
+<div class="bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-4 flex flex-col justify-between hover:border-[#102E26]/40 transition group">
+<div>
+<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-stone-200 text-stone-800 text-xs font-bold flex items-center justify-center">٢</span><div class="w-6 h-6 rounded-lg bg-stone-100 text-stone-600 flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 4a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM7 21l3-6 2 2.5V21M17 10l-4 3.5-3-2-4 3"></path><path stroke-linecap="round" stroke-linejoin="round" d="M10 7.5l2.5 2.5 3.5-1.5 3 4.5"></path></svg></div></div><span class="text-xs font-bold text-stone-700">17:24 م</span></div>
+<h4 class="font-bold text-sm text-stone-900 mb-1">الخروج من المكتب</h4>
+<p class="text-xs text-stone-600 leading-relaxed">
+              المشي باتجاه المسجد بخطوة مطمئنة ووقار وذكر خفيف.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-[11px] font-semibold text-stone-600">
+<span class="">مشي مطمئن</span>
+<span class="text-stone-400">٨ دقائق</span>
+</div>
+</div>
+<!-- 3. دخول المسجد والتحية -->
+<div class="bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-4 flex flex-col justify-between hover:border-[#102E26]/40 transition group">
+<div>
+<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-stone-200 text-stone-800 text-xs font-bold flex items-center justify-center">٣</span><div class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-850 flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 0C8.5 7 5 10 5 13.5V20h14v-6.5C19 10 15.5 7 12 5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M10 20v-4a2 2 0 114 0v4M3 20h18"></path></svg></div></div><span class="text-xs font-bold text-stone-700">17:32 م</span></div>
+<h4 class="font-bold text-sm text-stone-900 mb-1">دخول المسجد والتحية</h4>
+<p class="text-xs text-stone-600 leading-relaxed">
+              الوصول قبل الأذان بـ ٣ دقائق، تحية المسجد والدعاء بين الأذانين.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-[11px] font-semibold text-emerald-850">
+<span class="">سكينة ودعاء</span>
+<span class="text-stone-400">١٢ دقيقة</span>
+</div>
+</div>
+<!-- 4. صلاة المغرب جماعة والإقامة (Highlighted Step) -->
+<div class="bg-gradient-to-b from-[#FFFDF9] to-[#FBF4E8] border-2 border-[#C87E23]/60 rounded-2xl p-4 flex flex-col justify-between shadow-xs">
+<div>
+<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-[#B86F18] text-white text-xs font-extrabold flex items-center justify-center">٤</span><div class="w-6 h-6 rounded-lg bg-amber-50 text-[#B86F18] flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 5a1.25 1.25 0 100-2.5 1.25 1.25 0 000 2.5zM17 5a1.25 1.25 0 100-2.5 1.25 1.25 0 000 2.5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 19v-4.5c0-1.5 1-2.5 2.5-2.5h1M16 19v-4.5c0-1.5-1-2.5-2.5-2.5h-1"></path><path stroke-linecap="round" stroke-linejoin="round" d="M12 9.5v9.5"></path></svg></div></div><span class="text-xs font-extrabold text-[#8A4F0D]">17:44 م</span></div>
+<h4 class="font-bold text-sm text-stone-900 mb-1">صلاة المغرب جماعة</h4>
+<p class="text-xs text-stone-700 leading-relaxed">
+              أداء الفريضة بسكينة وخشوع وقراءة أذكار ما بعد الصلاة.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-amber-200/70 flex items-center justify-between text-[11px] font-bold text-[#8A4F0D]">
+<span class="">الفريضة والأذكار</span>
+<span class="text-amber-800">٢٦ دقيقة</span>
+</div>
+</div>
+<!-- 5. العودة واستئناف العمل -->
+<div class="bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-4 flex flex-col justify-between hover:border-[#102E26]/40 transition group">
+<div>
+<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-stone-200 text-stone-800 text-xs font-bold flex items-center justify-center">٥</span><div class="w-6 h-6 rounded-lg bg-stone-100 text-[#102E26] flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16v8.5H4V6.5zM2 18.5h20"></path><path stroke-linecap="round" stroke-linejoin="round" d="M12 11a1.75 1.75 0 011.75-1.75c.5 0 .9.2 1.25.55-.35.35-.55.75-.55 1.2a1.75 1.75 0 01-1.75 1.75 1.75 1.75 0 01-1.75-1.75z"></path></svg></div></div><span class="text-xs font-bold text-stone-700">18:20 م</span></div>
+<h4 class="font-bold text-sm text-stone-900 mb-1">العودة واستئناف الإنتاجية</h4>
+<p class="text-xs text-stone-600 leading-relaxed">
+              العودة للمكتب بذهن مصفى وطاقة إيمانية متجددة لإنهاء المهام ببركة.
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-stone-200/60 flex items-center justify-between text-[11px] font-semibold text-[#102E26]">
+<span class="">استئناف العمل</span>
+<span class="text-stone-400">١٠ دقائق مشي</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ================= Footer ================= -->
+<footer class="w-full bg-[#FAF8F5] border-t border-[#ECE5D8] py-4 text-center text-xs text-stone-500">
+<div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-bold text-stone-700">رفيق</span>
+<span class="">•</span>
+<span class="">لوحة التوازن اليومي بين إتقان العمل ونداء الصلاة</span>
+</div>
+<div id="homeFooterLinks" class="home-footer-links" aria-label="روابط رفيق"></div>
+</div>
+</footer>
+<!-- ================= 3. النافذة المنبثقة للتدخل والاستعداد (Modal Overlay) ================= -->
+<div aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-stone-900/40 backdrop-blur-sm" id="prepModal" data-onclick="handleBackdropClick(event)" role="dialog">
+<div class="relative w-full max-w-xl bg-white border border-[#E7E2D8] rounded-[28px] p-6 sm:p-8 shadow-modal-zen flex flex-col items-center text-center overflow-hidden" id="prepModalCard" data-onclick="event.stopPropagation()"><div class="absolute -top-16 -right-16 w-52 h-52 bg-gradient-to-br from-emerald-100/40 via-emerald-50/20 to-transparent rounded-full blur-2xl pointer-events-none -z-0"></div><div class="absolute -bottom-16 -left-16 w-52 h-52 bg-gradient-to-tr from-[#F8EFE2]/70 via-amber-100/30 to-transparent rounded-full blur-2xl pointer-events-none -z-0"></div>
+<!-- Close Button (✕) in the corner -->
+<button class="absolute top-5 left-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-800 flex items-center justify-center transition" data-onclick="closePrepModal()" title="إغلاق">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<!-- Circular Serene Sun / Rays Icon on Top -->
+<div class="w-12 h-12 rounded-2xl bg-emerald-50/80 border border-emerald-100 text-[#102E26] flex items-center justify-center mb-4 shadow-2xs">
+<span class="material-symbols-outlined text-[24px] text-emerald-850">wb_sunny</span>
+</div>
+<!-- Badge: • حان الآن موعد الاستعداد -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF5F1] text-[#14382E] text-xs font-bold mb-3 border border-[#D7E8DD]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+<span class="">حان الآن موعد الاستعداد</span>
+</div>
+<!-- Main Heading: حان وقت صلاة المغرب -->
+<h2 class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight mb-2">
+        حان وقت صلاة المغرب
+      </h2>
+<!-- Spiritual Gentle Text -->
+<p class="text-stone-600 text-xs sm:text-sm leading-relaxed max-w-md mb-5 font-normal">
+        «أرحنا بها يا بلال» — خذ استراحتك الإيمانية الواجبة، أغلق شاشتك وتوجه إلى المسجد بسكينة ووقار.
+      </p>
+<!-- Details Capsule: المسجد المقترح وأذان المغرب -->
+<div class="w-full bg-[#FAF8F5] border border-stone-200/80 rounded-xl px-4 py-2.5 mb-6 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-stone-700">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-stone-500">location_on</span>
+<span class="">المسجد المقترح: <strong class="font-bold text-stone-900">مسجد الشهداء</strong> <span class="text-stone-500 font-normal">(طريق ٨ دقائق)</span></span>
+</div>
+<span class="text-stone-300 hidden sm:inline">|</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#B86F18]">schedule</span>
+<span class="">أذان المغرب: <strong class="font-bold text-[#8A4F0D]">17:19 م</strong></span>
+</div>
+</div>
+<!-- The 3 Horizontal Action Buttons -->
+<div class="w-full flex flex-col sm:flex-row items-center gap-3">
+<!-- 1. Primary Emerald Button: ✓ هقوم دلوقتي -->
+<button class="w-full sm:flex-1 py-3 px-5 rounded-2xl bg-[#102E26] hover:bg-[#14382E] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95" data-onclick="handleModalAction('قوم دلوقتي')">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span class="">هقوم دلوقتي</span>
+</button>
+<!-- 2. Delay Button: ⏳ تأجيل دقيقتين -->
+<button class="w-full sm:flex-1 py-3 px-4 rounded-2xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-2xs active:scale-95" data-onclick="handleModalAction('تأجيل دقيقتين')">
+<span class="material-symbols-outlined text-[17px] text-amber-700">hourglass_top</span>
+<span class="">تأجيل دقيقتين</span>
+</button>
+<!-- 3. Text Exit Link: عذر / خروج للضرورة ➔ -->
+<button class="text-stone-500 hover:text-stone-800 text-xs font-semibold px-2 py-2 transition flex items-center justify-center gap-1 sm:whitespace-nowrap" data-onclick="handleModalAction('عذر للضرورة')">
+<span class="">عذر / خروج للضرورة</span>
+<span class="material-symbols-outlined text-[15px]">logout</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ================= 4. الودجت التنبيهي الجانبي المصغر (Side Reminder Widget - 15 دقيقة قبل الأذان) مع مؤشر الصوت ================= -->
+<div aria-live="polite" class="hidden-toast fixed bottom-6 left-6 z-50 w-96 max-w-[calc(100vw-3rem)] bg-white/95 backdrop-blur-md border border-[#ECE5D8] rounded-2xl p-4 sm:p-5 shadow-toast-float transition-all duration-300" id="sideReminderWidget" role="status">
+<div class="flex items-start justify-between gap-3 mb-2.5">
+<div class="flex items-center gap-2.5">
+<span class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-800 flex items-center justify-center shadow-2xs">
+<span class="material-symbols-outlined text-[20px] text-amber-600">notifications_active</span>
+</span>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="font-extrabold text-[13px] text-stone-900 leading-tight">تنبيه الاستعداد المكتبي</h4>
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+</div>
+<span class="text-[11px] text-stone-500 font-medium">١٥ دقيقة قبل الأذان</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<!-- Subtle Sound Mute/Unmute Toggle Button inside Toast -->
+<button aria-label="تبديل صوت التنبيه" class="w-7 h-7 rounded-lg text-stone-400 hover:text-amber-800 hover:bg-amber-50 flex items-center justify-center transition active:scale-95" id="toastSoundToggleBtn" data-onclick="toggleMuteAudio(event)" title="كتم / تشغيل نغمة السكينة الصوتية">
+<span class="material-symbols-outlined text-[17px]" id="toastSoundIcon">volume_up</span>
+</button>
+<button aria-label="إغلاق التنبيه" class="w-7 h-7 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center transition active:scale-95" data-onclick="closeSideReminder()" title="إغلاق التنبيه">
+<span class="material-symbols-outlined text-[17px]">close</span>
+</button>
+</div>
+</div>
+<p class="text-stone-600 text-xs leading-relaxed mb-4">اقترب موعد صلاة المغرب (17:19 م). يُنصح بحفظ الملفات النشطة والاستعداد للوضوء والانطلاق إلى مسجد الشهداء.</p>
+<!-- Gentle Chime Audio Indicator Badge -->
+<div class="flex items-center justify-between pb-3 text-[11px] text-stone-400 font-medium border-b border-stone-100/80 mb-3">
+<span class="flex items-center gap-1 text-stone-500">
+<span class="material-symbols-outlined text-[14px] text-amber-600">graphic_eq</span>
+<span class="">نغمة وقورة خافتة (تردد سكينة 432Hz)</span>
+</span>
+<button class="text-amber-700 hover:text-amber-900 text-[11px] font-bold underline-offset-2 hover:underline transition" data-onclick="playGentleBell(true)" type="button">
+استماع للنغمة
+</button>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 px-3 rounded-xl bg-[#102E26] hover:bg-[#14382E] text-white text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5 active:scale-95" data-onclick="handleToastAction('إنهاء العمل الآن')">
+<span class="material-symbols-outlined text-[15px]">check</span>
+<span class="">مستعد</span>
+</button>
+<button class="py-2 px-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition active:scale-95 flex items-center justify-center gap-1" data-onclick="handleToastAction('تأجيل دقيقتين')">
+<span class="material-symbols-outlined text-[14px] text-stone-500">schedule</span>
+<span class="">تأجيل ٢ دقيقة</span>
+</button>
+</div>
+</div>
+<!-- Lightweight Global Feedback Toast -->
+<div class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#102E26] text-white px-5 py-2.5 rounded-2xl shadow-xl border border-emerald-700/40 text-xs font-bold flex items-center gap-2 opacity-0 pointer-events-none -translate-y-4 transition-all duration-300" id="quickToast">
+<span class="material-symbols-outlined text-[18px] text-amber-300" id="quickToastIcon">check_circle</span>
+<span class="" id="quickToastMessage">تم الإجراء بنجاح</span>
+</div>
+<!-- ================= 5. Vanilla JavaScript Interactions with Web Audio API Bell ================= -->
+
+
+

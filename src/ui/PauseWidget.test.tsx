@@ -1,0 +1,15 @@
+import {beforeEach,afterEach,it,expect,vi} from 'vitest';
+import {act} from 'react';import {createRoot,type Root} from 'react-dom/client';
+import {PauseWidget} from './PauseWidget';
+const {invoke,win}=vi.hoisted(()=>({invoke:vi.fn(),win:{setSize:vi.fn().mockResolvedValue(undefined),setPosition:vi.fn().mockResolvedValue(undefined),outerSize:vi.fn().mockResolvedValue({width:400,height:100}),onMoved:vi.fn().mockResolvedValue(()=>{}),onResized:vi.fn().mockResolvedValue(()=>{}),startResizeDragging:vi.fn().mockResolvedValue(undefined)}}));
+vi.mock('@tauri-apps/api/core',()=>({invoke}));
+vi.mock('@tauri-apps/api/window',()=>({getCurrentWindow:()=>win,availableMonitors:vi.fn().mockResolvedValue([{position:{x:0,y:0},size:{width:1920,height:1080}}])}));
+let container:HTMLDivElement,root:Root;
+beforeEach(async()=>{vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);vi.useFakeTimers();vi.setSystemTime(10000);localStorage.clear();win.setSize.mockClear();win.startResizeDragging.mockClear();invoke.mockReset();invoke.mockImplementation((name:string)=>Promise.resolve(name==='get_final_pause'?{active:true,pauseUntilMs:130000,endMs:1000000}:undefined));container=document.createElement('div');document.body.append(container);root=createRoot(container);await act(async()=>{root.render(<PauseWidget/>);await vi.dynamicImportSettled()})});
+afterEach(()=>{act(()=>root.unmount());container.remove();localStorage.clear();vi.useRealTimers();vi.unstubAllGlobals()});
+it('uses Latin minute-second digits and has only return and hide controls',()=>{expect(container.querySelector('strong')!.textContent).toBe('2:00');expect(container.querySelectorAll('button')).toHaveLength(2);expect(container.textContent).not.toContain('معاينة');expect(container.textContent).not.toContain('تقديم');});
+it('routes check and X to distinct native commands without cancelling the lease',async()=>{await act(async()=>{container.querySelector<HTMLButtonElement>('[aria-label="إخفاء العداد فقط"]')!.click();await vi.dynamicImportSettled()});expect(invoke).toHaveBeenCalledWith('hide_final_pause');expect(invoke.mock.calls.some(([name])=>name==='sync_final_focus')).toBe(false);await act(async()=>{container.querySelector<HTMLButtonElement>('[aria-label="خلصت، ارجع لتنبيه الصلاة"]')!.click();await vi.dynamicImportSettled()});expect(invoke).toHaveBeenCalledWith('return_final_pause');});
+
+it('restores saved size and exposes a separate resize handle without changing check or hide actions',async()=>{
+ act(()=>root.unmount());localStorage.setItem('rafeeq.pauseWidgetSize',JSON.stringify({width:500,height:120}));root=createRoot(container);await act(async()=>{root.render(<PauseWidget/>);await vi.dynamicImportSettled()});expect(win.setSize).toHaveBeenCalledWith(expect.objectContaining({width:500,height:120}));await act(async()=>{container.querySelector('[aria-label="اسحب لتغيير حجم العداد"]')!.dispatchEvent(new Event('pointerdown',{bubbles:true}));await vi.dynamicImportSettled()});expect(win.startResizeDragging).toHaveBeenCalledWith('SouthEast');expect(container.querySelectorAll('button')).toHaveLength(2);
+});

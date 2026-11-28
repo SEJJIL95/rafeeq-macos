@@ -1,0 +1,43 @@
+.stitch #strictFinalCard .w-full.flex{flex-direction:row}
+.stitch #strictFinalCard .w-full.flex button{width:auto;flex:1}
+.stitch #strictFinalCard .w-full.flex button:last-child{flex:initial}
+@media(max-width:640px){.stitch #strictFinalCard{padding:24px 16px}
+.stitch #strictFinalCard .w-full.flex{gap:6px}
+.stitch #strictFinalCard .w-full.flex button{font-size:10px;padding:10px 7px}
+.stitch #strictFinalCard .w-full.flex button:last-child{max-width:90px}
+.stitch #strictFinalCard .w-full.flex .material-symbols-outlined{display:none}}
+.stitch #strictFinalCard .w-full.flex button span:last-child{white-space:nowrap}
+.stitch #strictFinalCard[data-surface-variant="1"]{background:linear-gradient(135deg,#f0f7f3,#faf8f5)}
+.stitch #strictFinalCard[data-surface-variant="2"]{background:radial-gradient(ellipse at top right,#eee8dc55,transparent 70%),linear-gradient(135deg,#fffdf9,#f6f0e6)}
+.stitch #strictFinalCard[data-surface-variant="0"]{background:linear-gradient(135deg,#fff,#faf8f5)}
+.stitch #strictFinalCard h2+p{min-height:3.6em}
+.stitch #strictFinalCard.custom-notification-background{background:#102e26;color:#faf8f5;isolation:isolate}
+.stitch #strictFinalCard.custom-notification-background:before{content:'';position:absolute;inset:-12%;z-index:-1;background-image:var(--final-image-overlay,linear-gradient(#102e2640,#102e2666)),var(--notification-art);background-size:cover;background-position:center;pointer-events:none}
+.stitch #strictFinalCard.custom-notification-background>.absolute:not(button){display:none}
+.stitch #strictFinalCard.custom-notification-background h2{color:#fffdf8;text-shadow:0 2px 14px #102e26}
+.stitch #strictFinalCard.custom-notification-background h2+p{color:#f2f5f1;background:#102e2680;border-radius:14px;padding:12px;backdrop-filter:blur(6px)}
+.stitch #strictFinalCard.custom-notification-background #modalLimits{color:#e8ede7}
+.stitch #strictFinalCard.custom-notification-background .w-full.flex>button:last-child{color:#fffdf8;background:#102e2699;border-radius:12px}
+.stitch #strictFinalCard.notification-background-motion:before{animation:notification-art-drift 18s ease-in-out infinite alternate}
+.stitch #strictFinalModal.hidden-state #strictFinalCard:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.stitch #strictFinalCard.notification-background-motion:before{animation:none}}
+.stitch #strictFinalCard.custom-notification-background>p{color:#f2f5f1}
+.stitch #strictFinalCard[data-background=classic]{background:linear-gradient(135deg,#fff,#faf8f5)}
+.stitch #strictFinalCard[data-background=sage]{background:linear-gradient(135deg,#f0f7f3,#faf8f5)}
+.stitch #strictFinalCard[data-background=cream]{background:radial-gradient(ellipse at top right,#eee8dc55,transparent 70%),linear-gradient(135deg,#fffdf9,#f6f0e6)}
+.stitch #strictFinalModal.notification-fullscreen{padding:0;background:#102e26;backdrop-filter:none!important}
+.stitch #strictFinalModal.notification-fullscreen #strictFinalCard{width:100%;height:100%;max-width:none;max-height:100dvh;overflow-y:auto;border:0;border-radius:0;justify-content:center;padding:72px 24px}
+.stitch #strictFinalModal.notification-fullscreen #strictFinalCard>.w-full{max-width:560px}
+.stitch #strictFinalModal.notification-fullscreen #strictFinalCard>p{max-width:540px}
+.stitch #strictFinalCard.notification-background-motion:not(.custom-notification-background){background-size:180% 180%;animation:notification-gradient-drift 18s ease-in-out infinite alternate}
+.stitch #strictFinalModal.hidden-state #strictFinalCard{animation-play-state:paused}
+.stitch #strictFinalModal.notification-fullscreen #strictFinalCard.custom-notification-background:before{background-image:var(--final-image-overlay,linear-gradient(#102e2633,#102e2670)),var(--notification-art)}
+@media(prefers-reduced-motion:reduce){.stitch #strictFinalCard.notification-background-motion{animation:none}}
+@media(prefers-reduced-motion:reduce){.stitch #strictFinalCard.notification-motion-override.notification-background-motion.custom-notification-background:before{animation:notification-art-drift 18s ease-in-out infinite alternate}
+.stitch #strictFinalCard.notification-motion-override.notification-background-motion:not(.custom-notification-background){animation:notification-gradient-drift 18s ease-in-out infinite alternate}
+.stitch #strictFinalModal.hidden-state #strictFinalCard.notification-motion-override:before,.stitch #strictFinalModal.hidden-state #strictFinalCard.notification-motion-override{animation-play-state:paused}}
+.stitch #strictFinalModal.notification-fullscreen #strictFinalCard{overflow:hidden}
+.stitch #strictFinalModal.notification-fullscreen #strictFinalCard:before{position:fixed}
+@media(max-height:650px){.stitch #strictFinalModal.notification-fullscreen #strictFinalCard{overflow-y:auto;justify-content:flex-start;overflow-x:hidden}}
+.stitch #strictFinalCard.custom-notification-background h2+p{background:#102e26c9}
+.stitch #strictFinalCard.custom-notification-background>p:not(:first-of-type){background:#102e26b8;padding:7px 10px;border-radius:10px}

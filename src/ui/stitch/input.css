@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+    body {
+      font-family: 'Alexandria', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .font-quran {
+      font-family: 'Amiri', serif;
+    }
+    /* Transitions for Modal & Notifications */
+    #prepModal {
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+    }
+    #prepModalCard {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+    }
+    #prepModal.hidden-state {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #prepModal.hidden-state #prepModalCard {
+      transform: scale(0.96) translateY(14px);
+      opacity: 0;
+    }
+    #sideReminderWidget {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #sideReminderWidget.hidden-toast {
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+  

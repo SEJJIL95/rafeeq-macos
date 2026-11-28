@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-integrations",
+  "description": "main-integrations",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "autostart:allow-is-enabled",
+    "shell:allow-open"
+  ]
+}

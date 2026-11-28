@@ -1,0 +1,10 @@
+import {it,expect,afterEach} from 'vitest';
+import {coachingSlot,readCoachingPreferences,pickCoachingMessage} from './coachingContent';
+import {validateAudioFile} from './personalAudio';
+const t={start:1000,ready:901000,adhan:1201000,name:'الفجر'},prefs={enabled:true,mode:'repeat' as const,interval:180,duration:6};
+afterEach(()=>localStorage.clear());
+it('schedules work intervals, one preparation message and nothing at adhan',()=>{expect(coachingSlot(t,t.start,prefs)?.group).toBe('intention');expect(coachingSlot(t,t.start+180000,prefs)?.group).toBe('finish');expect(coachingSlot(t,t.ready-120000,prefs)?.group).toBe('near');expect(coachingSlot(t,t.ready,prefs)).toEqual(coachingSlot(t,t.adhan-1,prefs));expect(coachingSlot(t,t.adhan,prefs)).toBeNull();expect(coachingSlot(t,t.start-1,prefs)).toBeNull()});
+it('stage only never adds periodic or near messages and disabling stops them',()=>{const stage={...prefs,mode:'stage' as const};expect(coachingSlot(t,t.start,stage)).toEqual(coachingSlot(t,t.ready-1,stage));expect(coachingSlot(t,t.ready,stage)?.group).toBe('prepare');expect(coachingSlot(t,t.start,{...prefs,enabled:false})).toBeNull()});
+it('shortens preview gaps without turning preparation into periodic messages',()=>{const demo={...t,demo:true,ready:21000,adhan:36000};expect(coachingSlot(demo,9000,prefs)?.group).toBe('finish');expect(coachingSlot(demo,21000,prefs)).toEqual(coachingSlot(demo,35000,prefs))});
+it('does not repeat messages within the same pool and rejects broken preferences',()=>{const used=new Set<string>(),a=pickCoachingMessage('intention',used,()=>0),b=pickCoachingMessage('intention',used,()=>0);expect(a).not.toBe(b);localStorage.setItem('rafeeq.coachingPreferences',JSON.stringify({interval:-1,duration:500,mode:'bad'}));expect(readCoachingPreferences()).toEqual(prefs)});
+it('rejects invalid and oversized audio uploads',()=>{expect(()=>validateAudioFile(new File(['hi'],'x.txt',{type:'text/plain'}))).toThrow();expect(()=>validateAudioFile(new File([],'x.mp3',{type:'audio/mpeg'}))).toThrow();expect(()=>validateAudioFile(new File(['hi'],'x.mp3',{type:'audio/mpeg'}))).not.toThrow()});

@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Local core APIs shared by Rafeeq windows",
+  "windows": [
+    "main",
+
+    "ring",
+    "checkpoint",
+    "coaching",
+    "pause",
+    "go-hint"
+  ],
+  "permissions": [
+    "core:default"
+  ]
+}

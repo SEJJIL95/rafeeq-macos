@@ -1,0 +1,38 @@
+name: Build Rafeeq for Mac
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - run: npm install -g npm@10.9.3
+      - run: npm ci
+      - run: npm test
+      - run: npm run tauri:build -- --target universal-apple-darwin --bundles app,dmg
+      - name: Verify both architectures and the disk image
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle=src-tauri/target/universal-apple-darwin/release/bundle
+          app="$bundle/macos/Rafeeq.app"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")
+          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/$executable"
+          for dmg in "$bundle"/dmg/*.dmg; do hdiutil verify "$dmg"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rafeeq-0.2.4-Beta-macOS-universal
+          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error

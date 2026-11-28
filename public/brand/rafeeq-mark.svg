@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 551.158 551.158">
+  <defs>
+    <style>
+      .cls-1{fill:url(#radial-gradient-1)}
+      .cls-2{fill:url(#linear-gradient-1)}
+      .cls-3{fill:url(#linear-gradient-1);fill-rule:evenodd}
+    </style>
+    <radialGradient id="radial-gradient-1" cx="137.789" cy="99.208" r="523.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d5843"/>
+      <stop offset="0.58" stop-color="#103e30"/>
+      <stop offset="1" stop-color="#082a22"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-1" x1="429.403" y1="85.273" x2="20.306" y2="495.874" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c8ffd9"/>
+      <stop offset="1" stop-color="#fbf9f1"/>
+    </linearGradient>
+  </defs>
+  <title>Asset 2</title>
+  <g id="Asset_2" data-name="Asset 2">
+    <g>
+      <path d="M102.266 0 L448.892 0 C505.372 0 551.158 45.786 551.158 102.266 L551.158 448.892 C551.158 505.372 505.372 551.158 448.892 551.158 L102.266 551.158 C45.786 551.158 0 505.372 0 448.892 L0 102.266 C0 45.786 45.786 0 102.266 0 Z" class="cls-1"/>
+      <g>
+        <path d="M275.561 150.908 C318.171 220.203 453.034 257.234 425.804 372.962 C408.443 277.471 304.749 260.506 275.561 171.524 C246.374 260.506 142.681 277.468 125.318 372.962 C99.221 262.054 223.449 222.551 271.492 156.949 L271.492 156.949 Z" class="cls-2"/>
+        <path d="M419.616 404.336 C385.06 392.954 348.282 410.264 296.67 425.269 C236.915 443.375 196.343 440.851 166.578 424.955 C152.382 417.904 139.979 409.482 131.542 400.301 C168.037 416.452 206.268 414.798 256.886 399.982 C314.659 382.256 357.913 371.931 419.616 404.336 Z" class="cls-2"/>
+        <path d="M225.941 85.273 C233.727 99.777 253.289 111.552 275.579 111.552 C297.869 111.552 317.43 99.777 325.217 85.273 C325.217 112.669 302.974 134.911 275.579 134.911 C248.183 134.911 225.941 112.669 225.941 85.273 Z" class="cls-3"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,470 @@
+<main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex-1 flex flex-col gap-6">
+<!-- Section Header: عنوان وإطار الفترة والتصدير -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+<span class="text-xs font-semibold text-stone-500">سجل الحضور والسكينة للأسبوع الراهن</span>
+</div>
+<h1 class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">إحصائيات الاتزان الإيماني والمكتبي</h1>
+</div>
+<!-- Export Report Pill Button -->
+<div class="flex items-center gap-2 self-start sm:self-auto">
+<div class="inline-flex items-center gap-1 bg-[#F6F2EA] px-3 py-1.5 rounded-xl text-xs font-bold text-stone-700 border border-[#ECE5D8]">
+<span class="material-symbols-outlined text-[16px] text-[#B86F18]">calendar_today</span>
+<span>ربيع الآخر — جمادى الأولى ١٤٤٦ هـ</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#102E26] hover:bg-[#14382E] text-white text-xs font-bold transition-all shadow-sm hover:shadow active:scale-95" onclick="triggerToast('جاري استخراج تقرير الالتزام الشهري بصيغة PDF...')">
+<span class="material-symbols-outlined text-[16px] text-emerald-300">download</span>
+<span>تصدير تقرير الإنجاز (PDF)</span>
+</button>
+</div>
+</div>
+<!-- Bento Row 1: Hero Stat Card (اليمين) + بطاقة الأثر على التركيز المكتبي (اليسار) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Right Hero Bento Card: مؤشر الاتزان العام وتكبيرة الإحرام والـ Streak -->
+<div class="lg:col-span-8 bg-white border border-[#ECE5D8] rounded-3xl p-6 sm:p-7 shadow-card-zen flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -left-12 -top-12 w-48 h-48 bg-emerald-50 rounded-full blur-3xl pointer-events-none opacity-80"></div>
+<div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-5 border-b border-stone-100">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100/80 text-[#102E26] text-xs font-bold">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+                مؤشر الالتزام الجماعي
+              </span>
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-50/80 px-2 py-0.5 rounded-md border border-emerald-200/60">+٦٪ أسبوعياً</span>
+</div>
+<h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">إدراك تكبيرة الإحرام والصف الأول</h2>
+<p class="text-xs text-stone-500 mt-1">حضور مطمئن قبل تكبيرة الإمام في مسجد الحي بدون استعجال أو لهث</p>
+</div>
+<!-- Hero Number -->
+<div class="flex flex-col sm:items-end">
+<div class="flex items-baseline gap-1">
+<span class="text-5xl sm:text-6xl font-black text-[#102E26] tracking-tight tabular-nums">88%</span>
+</div>
+<span class="text-xs font-medium text-stone-500 mt-1">معدل الانضباط الأسبوعي</span>
+</div>
+</div>
+<!-- Progress Bar and Continuous Streak Track -->
+<div class="relative z-10 pt-5 flex flex-col gap-4">
+<!-- Progress bar -->
+<div>
+<div class="flex items-center justify-between text-xs font-semibold mb-2">
+<span class="text-stone-700">نسبة الصلوات الخمس في جماعة المسجد</span>
+<span class="text-[#102E26] font-bold">٣١ صلاة من ٣٥ هذا الأسبوع</span>
+</div>
+<div class="w-full bg-[#F6F2EA] h-3 rounded-full overflow-hidden p-0.5 border border-[#ECE5D8]">
+<div class="bg-[#102E26] h-full rounded-full transition-all duration-1000" style="width: 88%"></div>
+</div>
+</div>
+<!-- Sub Stats Grid inside Hero -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+<!-- Streak Card -->
+<div class="bg-[#FAF8F5] border border-stone-200/80 rounded-2xl p-4 flex items-center justify-between">
+<div>
+<span class="text-[11px] font-semibold text-stone-500 block mb-0.5">أيام الاتزان المتصلة (Streak)</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-2xl font-black text-[#102E26]">14</span>
+<span class="text-xs font-bold text-stone-700">يوماً متتالياً</span>
+</div>
+<span class="text-[11px] text-emerald-800 font-medium">بلا انقطاع عن جماعة المسجد</span>
+</div>
+<div class="flex flex-col items-end gap-1.5">
+<span class="w-9 h-9 rounded-xl bg-emerald-50 text-[#102E26] flex items-center justify-center border border-emerald-100/80">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</span>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+</div>
+</div>
+</div>
+<!-- On-time Prayers Score -->
+<div class="bg-[#FAF8F5] border border-stone-200/80 rounded-2xl p-4 flex items-center justify-between">
+<div>
+<span class="text-[11px] font-semibold text-stone-500 block mb-0.5">السكينة والصف الأول</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-2xl font-black text-[#B86F18]">91%</span>
+<span class="text-xs font-bold text-stone-700">الصف الأول</span>
+</div>
+<span class="text-[11px] text-stone-500">الوصول قبل الشروع في الإقامة</span>
+</div>
+<span class="w-9 h-9 rounded-xl bg-amber-50 text-[#B86F18] flex items-center justify-center border border-amber-200/70">
+<span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Left Bento Card: أثر السكينة على الإنتاجية المكتبيّة -->
+<div class="lg:col-span-4 bg-gradient-to-br from-[#FAF5EE] to-[#F5ECE0] border border-[#E8DFD3] rounded-3xl p-6 sm:p-7 shadow-card-zen flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-[#E3D4C0]/70">
+<div class="flex items-center gap-2 text-xs font-bold text-[#B86F18]">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>أثر السكينة على الإنتاجية</span>
+</div>
+<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white/70 text-[#102E26] border border-[#E3D4C0]">+35% صفاء</span>
+</div>
+<div class="py-5 px-1">
+<blockquote class="font-sans text-lg sm:text-[19px] leading-relaxed text-stone-900 font-extrabold">
+              «لوحظ ارتفاع تركيزك بمعدل <span class="text-[#102E26] underline decoration-amber-300 decoration-2">٣٥٪</span> في جلسات العمل التي تلت المشي للمسجد مباشرة».
+            </blockquote>
+<p class="text-xs text-stone-600 mt-3 leading-relaxed">
+              المشي الهادئ وتبديل الهواء يقلل هرمونات التوتر المتراكمة من الشاشات، ويهيئ الذهن لدورات تركيز عميق مستدامة دون استنزاف.
+            </p>
+</div>
+</div>
+<!-- Mini Comparison Bar -->
+<div class="pt-3 border-t border-[#E3D4C0]/70 flex flex-col gap-2.5">
+<div>
+<div class="flex justify-between text-[11px] font-semibold text-stone-600 mb-1">
+<span>التركيز المكتبي الاعتيادي المستمر</span>
+<span class="text-stone-700">60%</span>
+</div>
+<div class="w-full bg-white/70 h-2 rounded-full overflow-hidden border border-[#E3D4C0]">
+<div class="bg-stone-400 h-full rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-bold text-stone-800 mb-1">
+<span class="text-[#102E26]">عقب عودة المسجد والتسبيح</span>
+<span class="text-[#102E26]">95%</span>
+</div>
+<div class="w-full bg-white/70 h-2 rounded-full overflow-hidden border border-[#E3D4C0]">
+<div class="bg-[#102E26] h-full rounded-full" style="width: 95%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Row 2: سجل الصلوات الخمس الأسبوعي المسطور (كامل العرض) -->
+<section class="bg-white border border-[#ECE5D8] rounded-3xl p-6 shadow-card-zen">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
+<div>
+<h2 class="text-base font-extrabold text-stone-900">سجل الصلوات الخمس الأسبوعي المسطور</h2>
+<p class="text-xs text-stone-500">حالة أداء كل فريضة من السبت إلى الجمعة وفق مسارات السكينة والمسجد</p>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-stone-600">
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-[#102E26] inline-block"></span>
+            في جماعة المسجد
+          </span>
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+            في وقتها بمحل العمل
+          </span>
+<span class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-stone-300 inline-block"></span>
+            معذورة / متأخرة
+          </span>
+</div>
+</div>
+<!-- Weekly Matrix Table / Rows -->
+<div class="overflow-x-auto pt-3">
+<div class="min-w-[620px] flex flex-col gap-2">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-2 text-center text-stone-400 font-bold text-[11px] pb-1 border-b border-stone-100">
+<div class="col-span-2 text-right pr-3 text-stone-600">اليوم</div>
+<div class="col-span-2">الفجر</div>
+<div class="col-span-2">الظهر</div>
+<div class="col-span-2">العصر</div>
+<div class="col-span-1">المغرب</div>
+<div class="col-span-1">العشاء</div>
+<div class="col-span-2 text-left pl-3 text-stone-600">إجمالي المسجد</div>
+</div>
+<!-- السبت -->
+<div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl bg-[#FAF8F5] border border-stone-100 hover:border-stone-200 transition">
+<div class="col-span-2 font-bold text-xs text-stone-800 text-right pr-3 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#102E26]"></span>
+              السبت
+            </div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs" title="في المسجد"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400" title="في وقتها"></span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-2 text-left pl-3 text-xs font-bold text-[#102E26]">4 من 5</div>
+</div>
+<!-- الأحد -->
+<div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl bg-[#FAF8F5] border border-stone-100 hover:border-stone-200 transition">
+<div class="col-span-2 font-bold text-xs text-stone-800 text-right pr-3 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#102E26]"></span>
+              الأحد
+            </div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-2 text-left pl-3 text-xs font-bold text-emerald-800">5 من 5 (يوم تام ⭐)</div>
+</div>
+<!-- الإثنين -->
+<div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl bg-[#FAF8F5] border border-stone-100 hover:border-stone-200 transition">
+<div class="col-span-2 font-bold text-xs text-stone-800 text-right pr-3 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#102E26]"></span>
+              الإثنين
+            </div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+<span class="text-[11px] text-stone-500 font-medium">مكتب</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+</div>
+<div class="col-span-2 text-left pl-3 text-xs font-bold text-[#102E26]">3 من 5</div>
+</div>
+<!-- الثلاثاء -->
+<div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl bg-[#FAF8F5] border border-stone-100 hover:border-stone-200 transition">
+<div class="col-span-2 font-bold text-xs text-stone-800 text-right pr-3 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#102E26]"></span>
+              الثلاثاء
+            </div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-2 text-left pl-3 text-xs font-bold text-emerald-800">5 من 5 (يوم تام ⭐)</div>
+</div>
+<!-- الأربعاء -->
+<div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl bg-[#FAF8F5] border border-stone-100 hover:border-stone-200 transition">
+<div class="col-span-2 font-bold text-xs text-stone-800 text-right pr-3 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#102E26]"></span>
+              الأربعاء
+            </div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+<span class="text-[11px] text-stone-500 font-medium">مكتب</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-2 text-left pl-3 text-xs font-bold text-[#102E26]">4 من 5</div>
+</div>
+<!-- الخميس -->
+<div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl bg-[#FAF8F5] border border-stone-100 hover:border-stone-200 transition">
+<div class="col-span-2 font-bold text-xs text-stone-800 text-right pr-3 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#102E26]"></span>
+              الخميس
+            </div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+</div>
+<div class="col-span-2 text-left pl-3 text-xs font-bold text-[#102E26]">4 من 5</div>
+</div>
+<!-- الجمعة -->
+<div class="grid grid-cols-12 gap-2 items-center p-2.5 rounded-2xl bg-[#FAF8F5] border border-stone-100 hover:border-stone-200 transition">
+<div class="col-span-2 font-bold text-xs text-stone-800 text-right pr-3 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#102E26]"></span>
+              الجمعة
+            </div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">جامع (جمعة)</span>
+</div>
+<div class="col-span-2 flex justify-center items-center gap-1.5 text-xs text-stone-600">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+<span class="text-[11px] text-stone-500 font-medium">مسجد</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-[#102E26] shadow-2xs"></span>
+</div>
+<div class="col-span-2 text-left pl-3 text-xs font-bold text-emerald-800">5 من 5 (يوم تام ⭐)</div>
+</div>
+</div>
+</div>
+<!-- Matrix Footer Insight -->
+<div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between text-xs text-stone-500">
+<span class="font-medium">إجمالي حضور المسجد للأسبوع: <strong class="text-stone-900 font-extrabold">91.4%</strong> (٣١ صلاة من أصل ٣٥)</span>
+<span class="text-emerald-800 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+          أداء أرقى بـ ٦٪ مقارنة بالأسبوع المنصرم
+        </span>
+</div>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+<!-- 1. الدقائق المستردة للسكينة -->
+<div class="bg-white border border-[#ECE5D8] rounded-3xl p-6 shadow-card-zen flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-stone-100">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-amber-50 text-[#B86F18] flex items-center justify-center border border-amber-200/70">
+<span class="material-symbols-outlined text-[18px]">cloud_download</span>
+</span>
+<span class="text-xs font-bold text-stone-700">الدقائق المستردة</span>
+</div>
+<span class="text-[11px] font-semibold text-stone-400">هذا الأسبوع</span>
+</div>
+<div class="py-4">
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-4xl font-black text-[#102E26] tabular-nums">340</span>
+<span class="text-xs font-bold text-stone-600">دقيقة هادئة</span>
+</div>
+<p class="text-xs text-stone-600 leading-relaxed">
+            اقتطعت من إجهاد الشاشات لصالح سكينة المسجد، والتسبيح، وتجديد النشاط البدني.
+          </p>
+</div>
+<div class="pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold">
+<span class="text-stone-500">المعدل اليومي المستقطع:</span>
+<span class="text-[#102E26] font-bold">48 دقيقة / يومياً</span>
+</div>
+</div>
+<!-- 2. الصلوات الأكثر التزاماً في جماعة المسجد -->
+<div class="bg-white border border-[#ECE5D8] rounded-3xl p-6 shadow-card-zen flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-stone-100">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-emerald-50 text-[#102E26] flex items-center justify-center border border-emerald-100/90">
+<span class="material-symbols-outlined text-[18px]">alarm_on</span>
+</span>
+<span class="text-xs font-bold text-stone-700">الصلوات الأكثر حضوراً</span>
+</div>
+<span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">في الدوام المكتبي</span>
+</div>
+<div class="py-3 flex flex-col gap-2.5">
+<!-- صلاة الظهر -->
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F5] border border-stone-100">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="text-xs font-bold text-stone-800">صلاة الظهر</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 bg-stone-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#102E26] h-full rounded-full" style="width: 96%"></div>
+</div>
+<span class="text-xs font-black text-[#102E26] tabular-nums">96%</span>
+</div>
+</div>
+<!-- صلاة العصر -->
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F5] border border-stone-100">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#102E26]"></span>
+<span class="text-xs font-bold text-stone-800">صلاة العصر</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 bg-stone-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#102E26] h-full rounded-full" style="width: 92%"></div>
+</div>
+<span class="text-xs font-black text-[#102E26] tabular-nums">92%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-stone-100 text-[11px] text-stone-500 font-medium">
+          تمثل الفترتان ركيزة كسر إجهاد الدوام الطويل وإعادة شحن العقل.
+        </div>
+</div>
+<!-- 3. المسجد المعتمد والخطوات المحتسبة -->
+<div class="bg-white border border-[#ECE5D8] rounded-3xl p-6 shadow-card-zen flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-stone-100">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-[#FAF5EE] text-[#B86F18] flex items-center justify-center border border-[#ECE5D8]">
+<span class="material-symbols-outlined text-[18px]">directions_walk</span>
+</span>
+<span class="text-xs font-bold text-stone-700">المسار والخطوات</span>
+</div>
+<span class="text-[11px] font-semibold text-stone-500">مسجد الشهداء</span>
+</div>
+<div class="py-4">
+<div class="flex items-baseline gap-2 mb-1">
+<span class="text-4xl font-black text-[#B86F18] tabular-nums">18,400</span>
+<span class="text-xs font-bold text-stone-600">خطوة مباركة</span>
+</div>
+<p class="text-xs text-stone-600 leading-relaxed">
+            مشيت بخطى هادئة ذهاباً وإياباً في سبيل إدراك الفريضة «بكل خطوة درجة وحطة سيئة».
+          </p>
+</div>
+<div class="pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold">
+<span class="text-stone-500">المسافة التراكمية:</span>
+<span class="text-stone-800 font-bold">14.7 كم مشياً</span>
+</div>
+</div>
+</section>
+</main>

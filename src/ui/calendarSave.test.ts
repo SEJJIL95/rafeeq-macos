@@ -1,0 +1,5 @@
+import {it,expect,vi} from 'vitest';
+import {saveCalendarFile} from './calendarSave';
+const {invoke}=vi.hoisted(()=>({invoke:vi.fn()}));vi.mock('@tauri-apps/api/core',()=>({invoke}));
+it('uses the restricted native export command and returns its saved path and folder result',async()=>{vi.stubGlobal('__TAURI_INTERNALS__',{});invoke.mockResolvedValue({path:'C:/Downloads/calendar.ics',folderOpened:true});try{await expect(saveCalendarFile('BEGIN:VCALENDAR',{startDate:'2026-11-02',endDate:'2026-11-15'})).resolves.toEqual({path:'C:/Downloads/calendar.ics',folderOpened:true,browserDownload:false});expect(invoke).toHaveBeenCalledWith('save_prayer_calendar',{startDate:'2026-11-02',endDate:'2026-11-15',content:'BEGIN:VCALENDAR'})}finally{vi.unstubAllGlobals();invoke.mockReset()}});
+it('propagates a native save failure rather than pretending a browser download succeeded',async()=>{vi.stubGlobal('__TAURI_INTERNALS__',{});invoke.mockRejectedValue(Error('downloads unavailable'));try{await expect(saveCalendarFile('content',{startDate:'2026-11-02',endDate:'2026-11-15'})).rejects.toThrow('downloads unavailable')}finally{vi.unstubAllGlobals();invoke.mockReset()}});

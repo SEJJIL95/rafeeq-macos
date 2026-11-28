@@ -1,0 +1,9 @@
+import {it,expect,afterEach} from 'vitest';
+import {chargeCheckpoint} from './checkpointUsage';
+import {defaultCompanionConfig as config} from '../core/companionModel';
+afterEach(()=>localStorage.clear());
+it('charges one real shared daily opportunity for the entire checkpoint, even on retry',()=>{const at=Date.parse('2026-10-17T12:00Z');chargeCheckpoint(100,at,config,false);chargeCheckpoint(100,at+1000,config,false);const usage=JSON.parse(localStorage.getItem('rafeeq.strictFinalUsage')!);expect(usage).toHaveLength(1);expect(usage[0].key).toBe('checkpoint:100');expect(localStorage.getItem('rafeeq.prayers')).toBeNull()});
+it('counts existing final-screen openings against the same limit',()=>{const at=Date.parse('2026-10-17T12:00Z');localStorage.setItem('rafeeq.strictFinalUsage',JSON.stringify([{at,key:'prayer',method:'confirm',minutes:2}]));chargeCheckpoint(100,at,{...config,strictFinalDailyLimit:2},false);expect(()=>chargeCheckpoint(200,at,{...config,strictFinalDailyLimit:2},false)).toThrow('استُخدمت');expect(JSON.parse(localStorage.getItem('rafeeq.strictFinalUsage')!)).toHaveLength(2)});
+it('renews the budget on the next local day and keeps preview usage separate',()=>{const at=Date.parse('2026-10-17T12:00Z');chargeCheckpoint(1,at,config,false);chargeCheckpoint(2,at,config,false);chargeCheckpoint(3,at,config,true);chargeCheckpoint(4,at+86400000,config,false);expect(JSON.parse(localStorage.getItem('rafeeq.strictFinalUsage')!)).toHaveLength(3);expect(JSON.parse(localStorage.getItem('rafeeq.checkpointPreviewUsage')!)).toHaveLength(1)});
+
+it('starts every preview with an independent exit opportunity even after many previews',()=>{const at=Date.parse('2026-10-17T12:00Z');for(let i=0;i<8;i++)chargeCheckpoint(i,at,config,true);expect(JSON.parse(localStorage.getItem('rafeeq.checkpointPreviewUsage')!)).toHaveLength(1);expect(localStorage.getItem('rafeeq.strictFinalUsage')).toBeNull()});

@@ -1,0 +1,6 @@
+export type ContentItem={id:string;group:string;text:string;source?:string;note?:string;custom?:boolean};
+export type ContentLibrary={disabled:string[];custom:ContentItem[]};
+export const libraryKey=(kind:string)=>'rafeeq.contentLibrary.'+kind;
+export function readContentLibrary(kind:string):ContentLibrary{try{const v=JSON.parse(localStorage.getItem(libraryKey(kind))||'{}');return {disabled:Array.isArray(v.disabled)?v.disabled.filter((s:unknown)=>typeof s==='string').map((s:string)=>kind==='reflection'&&s==='reflection:14'?'reflection:13':s).slice(0,1000):[],custom:Array.isArray(v.custom)?v.custom.filter((r:ContentItem)=>r&&typeof r.id==='string'&&r.id.startsWith('custom:')&&typeof r.group==='string'&&typeof r.text==='string'&&r.text.trim()&&r.text.length<=600&&(r.source===undefined||typeof r.source==='string')&&(r.note===undefined||typeof r.note==='string')).slice(0,100).map((r:ContentItem)=>({...r,custom:true})):[]}}catch{return {disabled:[],custom:[]}}}
+export function activeContent(kind:string,builtins:ContentItem[]){const v=readContentLibrary(kind);return [...builtins,...v.custom].filter(r=>!v.disabled.includes(r.id))}
+export function saveContentLibrary(kind:string,value:ContentLibrary){localStorage.setItem(libraryKey(kind),JSON.stringify(value));window.dispatchEvent(new Event('rafeeq-content-changed'))}

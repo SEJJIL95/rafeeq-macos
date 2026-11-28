@@ -1,0 +1,9 @@
+City search: Open-Meteo Geocoding API
+https://open-meteo.com/en/docs/geocoding-api
+Geographic data: GeoNames
+https://www.geonames.org/
+Data licence: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Open-Meteo free hosted API is for non-commercial use and has request limits.
+https://open-meteo.com/en/terms
+Rafeeq displays city names and time zones returned by the service; prayer calculations remain local and use the selected calculation method.

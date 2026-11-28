@@ -1,0 +1,160 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Rafeeq",
+  "version": "0.2.4",
+  "identifier": "local.rafeeq.companion",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeDevCommand": "npm run dev -- --port 5173",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "visible": false,
+        "focus": false,
+        "title": "رفيق",
+        "width": 1280,
+        "height": 900,
+        "resizable": true,
+        "center": true,
+        "fullscreen": false
+      },
+      {
+        "label": "ring",
+        "title": "رفيق — الشريط الدائري",
+        "url": "index.html?ringWidget=true",
+        "width": 300,
+        "height": 56,
+        "minWidth": 190,
+        "minHeight": 44,
+        "visible": false,
+        "decorations": false,
+        "resizable": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "transparent": true
+      },
+      {
+        "label": "checkpoint",
+        "title": "رفيق — وقت القيام",
+        "url": "index.html?checkpoint=true",
+        "width": 530,
+        "height": 280,
+        "visible": false,
+        "decorations": false,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "center": true,
+        "focus": false
+      },
+      {
+        "label": "coaching",
+        "title": "رفيق — تذكير لطيف",
+        "url": "index.html?coaching=true",
+        "width": 280,
+        "height": 112,
+        "visible": false,
+        "decorations": false,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "focusable": false,
+        "transparent": true,
+        "shadow": false
+      },
+      {
+        "label": "go-hint",
+        "title": "رفيق — تأكيد القيام",
+        "url": "index.html?goHint=true",
+        "width": 235,
+        "height": 56,
+        "visible": false,
+        "focus": false,
+        "focusable": false,
+        "decorations": false,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "transparent": true,
+        "shadow": false
+      },
+      {
+        "label": "pause",
+        "title": "رفيق — فتح مؤقت",
+        "url": "index.html?pauseWidget=true",
+        "width": 294,
+        "height": 76,
+        "visible": false,
+        "decorations": false,
+        "resizable": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "transparent": true,
+        "shadow": false,
+        "minWidth": 240,
+        "minHeight": 72,
+        "maxWidth": 720,
+        "maxHeight": 220
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'none'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "style-src-attr": "'unsafe-inline'",
+        "img-src": "'self' data: blob:",
+        "font-src": "'self' data:",
+        "media-src": "'self' data: blob:",
+        "connect-src": "ipc: http://ipc.localhost https://ipc.localhost https://geocoding-api.open-meteo.com https://rafeeq.sinaitechventures.com/latest-windows.json",
+        "object-src": "'none'",
+        "frame-src": "'none'",
+        "worker-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      },
+      "devCsp": {
+        "default-src": "'none'",
+        "script-src": "'self' 'unsafe-inline'",
+        "style-src": "'self' 'unsafe-inline'",
+        "style-src-attr": "'unsafe-inline'",
+        "img-src": "'self' data: blob:",
+        "font-src": "'self' data:",
+        "media-src": "'self' data: blob:",
+        "connect-src": "ipc: http://ipc.localhost https://ipc.localhost https://geocoding-api.open-meteo.com https://rafeeq.sinaitechventures.com/latest-windows.json http://127.0.0.1:5173 ws://127.0.0.1:5173",
+        "object-src": "'none'",
+        "frame-src": "'none'",
+        "worker-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": false,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    }
+  },
+  "plugins": {
+    "shell": {
+      "open": "^https://(?:www\\.linkedin\\.com/in/kareem-selim|sinaitechventures\\.com/en|github\\.com/(?:wdmahbubur/prayer-time-windows|tareq1988/prayer-times-macos)|www\\.google\\.com/maps|open-meteo\\.com/|www\\.geonames\\.org/|creativecommons\\.org/licenses/by/4\\.0/|rafeeq\\.sinaitechventures\\.com/|viaform\\.xyz/f/3aVHKqKtoxLh|www\\.facebook\\.com/Rafeeq\\.stv)$"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@font-face{font-family:Alexandria;src:url('/fonts/Alexandria.ttf') format('truetype');font-weight:100 900;font-display:swap}
+html.pause-widget-surface,html.pause-widget-surface body,html.pause-widget-surface #root{background:transparent!important;margin:0;min-height:0;height:100%;overflow:hidden}
+.pause-widget{padding:6px;font-family:Alexandria,sans-serif;user-select:none}
+.pause-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px;border-radius:16px;background:#202c27;color:#faf8f5;border:1px solid #64867466;font:12px Alexandria,sans-serif;box-sizing:border-box;user-select:none;min-height:58px}
+.pause-strip-time{display:flex;align-items:center;gap:12px;cursor:grab;flex:1;min-width:0}.pause-strip-time span{font-size:10px;color:#bdd1c5;white-space:nowrap}.pause-strip-time strong{font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.pause-strip-controls{display:flex;gap:4px;direction:rtl}.pause-strip-controls button{display:grid;place-items:center;width:32px;height:34px;padding:0;min-height:0;border:0;border-radius:9px;background:transparent;color:#b6c7bd;cursor:pointer}.pause-strip-controls button:first-child{background:#b5d5c1;color:#153c2b}.pause-strip-controls button:hover{background:#ffffff1a;color:white}.pause-strip-controls button:first-child:hover{background:#cce5d5;color:#153c2b}.pause-strip-controls button:focus-visible{outline:2px solid #e8ca86;outline-offset:1px}
+/* Resize only the independent pause surface; the browser fallback keeps its default size. */
+.pause-widget{height:100%;box-sizing:border-box;display:flex;align-items:stretch}
+.pause-widget .pause-strip{position:relative;flex:1;min-width:0;min-height:0;gap:clamp(8px,calc(16px * var(--pause-scale,1)),30px);padding:calc(8px * var(--pause-scale,1)) calc(12px * var(--pause-scale,1));border-radius:calc(16px * var(--pause-scale,1))}
+.pause-widget .pause-strip-time{gap:calc(12px * var(--pause-scale,1));flex-wrap:wrap}
+.pause-widget .pause-strip-time span{font-size:calc(10px * var(--pause-scale,1))}.pause-widget .pause-strip-time strong{font-size:calc(23px * var(--pause-scale,1))}
+.pause-widget .pause-strip-controls{gap:calc(4px * var(--pause-scale,1))}.pause-widget .pause-strip-controls button{width:calc(32px * var(--pause-scale,1));height:calc(34px * var(--pause-scale,1));border-radius:calc(9px * var(--pause-scale,1));flex-shrink:0}.pause-widget .pause-strip-controls svg{width:calc(17px * var(--pause-scale,1));height:calc(17px * var(--pause-scale,1))}
+.pause-resize{position:absolute;bottom:0;right:3px;font-size:11px;line-height:12px;color:#a5b9ac;cursor:nwse-resize;opacity:.65}
