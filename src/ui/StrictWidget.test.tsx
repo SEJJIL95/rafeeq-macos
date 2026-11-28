@@ -3,6 +3,10 @@ import {act} from 'react';import {createRoot,type Root} from 'react-dom/client';
 const {invoke,emit,handlers}=vi.hoisted(()=>({invoke:vi.fn().mockResolvedValue(undefined),emit:vi.fn().mockResolvedValue(undefined),handlers:new Map<string,Function>()}));
 vi.mock('@tauri-apps/api/core',()=>({invoke}));vi.mock('@tauri-apps/api/event',()=>({emit,listen:vi.fn(async(name:string,handler:Function)=>{handlers.set(name,handler);return()=>handlers.delete(name)})}));
 vi.mock('@tauri-apps/api/window',()=>({availableMonitors:vi.fn().mockResolvedValue([]),getCurrentWindow:()=>({scaleFactor:vi.fn().mockResolvedValue(1),onMoved:vi.fn().mockResolvedValue(()=>{}),onResized:vi.fn().mockResolvedValue(()=>{}),setSize:vi.fn().mockResolvedValue(undefined)})}));
+vi.mock('@tauri-apps/api/dpi', () => ({
+ PhysicalSize: class { constructor(public width: number, public height: number) {} },
+ PhysicalPosition: class { constructor(public x: number, public y: number) {} },
+}));
 let root:Root,container:HTMLDivElement;
 const settle=()=>act(async()=>{await vi.dynamicImportSettled()});
 function preview(){const start=Date.now();localStorage.setItem('rafeeq.strictPreview',JSON.stringify({start,ready:start+10000,adhan:start+20000,name:'test',variant:'ring',demo:true}));window.dispatchEvent(new Event('storage'));handlers.get('strict-preview-started')?.({payload:{}})}

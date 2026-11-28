@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/build-macos.yml']
+    paths: ['.github/workflows/build-macos.yml', 'src/**', 'src-tauri/**', 'package*.json']
 
 permissions:
   contents: read
@@ -39,4 +39,5 @@ jobs:
           name: Rafeeq-0.2.4-Beta-macOS-universal
           path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
           if-no-files-found: error
+
 
