@@ -25,28 +25,19 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run tauri:build -- --target universal-apple-darwin --bundles app,dmg
-      - name: Verify both architectures and the disk image
-        shell: bash
-        run: |
-          set -euo pipefail
-          app="$(find src-tauri/target -type d -path '*/bundle/macos/Rafeeq.app' -print -quit)"
-          dmg="$(find src-tauri/target -type f -path '*/bundle/dmg/*.dmg' -print -quit)"
-          if [[ -z "$app" || -z "$dmg" ]]; then
-            echo "::error::Expected app and disk image were not found"
-            find src-tauri/target -path '*/bundle/*' -maxdepth 6 -print
-            exit 1
-          fi
-          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
-          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/$executable"
-          hdiutil imageinfo "$dmg" > /dev/null
-          mkdir -p macos-artifact
-          cp "$dmg" macos-artifact/Rafeeq-0.2.4-Beta-macOS-universal.dmg
-
       - uses: actions/upload-artifact@v4
         with:
           name: Rafeeq-0.2.4-Beta-macOS-universal
-          path: macos-artifact/*.dmg
+          path: src-tauri/target/**/bundle/dmg/*.dmg
           if-no-files-found: error
-
-
-
+      - name: Verify both architectures and the disk image
+        shell: bash
+        run: |
+          set -euxo pipefail
+          app="$(find src-tauri/target -type d -path '*/bundle/macos/Rafeeq.app' -print -quit)"
+          dmg="$(find src-tauri/target -type f -path '*/bundle/dmg/*.dmg' -print -quit)"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          binary="$app/Contents/MacOS/$executable"
+          lipo -info "$binary"
+          lipo "$binary" -verify_arch arm64 x86_64
+          hdiutil imageinfo "$dmg" > /dev/null
