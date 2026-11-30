@@ -48,7 +48,7 @@ export function StrictFinalController({config,plans,records,recording,suspended,
   const offset=preview?.offset||0,payload={endMs:active?session!.end-offset:0,pauseUntilMs:active&&phase==='paused'?session!.pauseUntil-offset:0};
   async function sync(attempt=0){try{const {invoke}=await import('@tauri-apps/api/core');if(cancelled)return;await invoke('sync_final_focus',payload);if(!cancelled)setNativeFault('')}
    catch(cause){if(cancelled)return;console.error('final focus sync',cause);try{localStorage.setItem('rafeeq.lastFinalFocusError',JSON.stringify({at:Date.now(),detail:String(cause),payload}))}catch{}
-    if(attempt<2)timer=setTimeout(()=>void sync(attempt+1),600*(attempt+1));else setNativeFault('تعذّر ضبط نافذة التنبيه في ويندوز. حاول مجددًا؛ فرص الفتح المؤقت لم تتغير.');}}
+    if(attempt<2)timer=setTimeout(()=>void sync(attempt+1),600*(attempt+1));else setNativeFault('تعذّر ضبط نافذة التنبيه على الماك. حاول مجددًا؛ فرص الفتح المؤقت لم تتغير.');}}
   void sync();return()=>{cancelled=true;if(timer)clearTimeout(timer)};
  },[candidate?.key,session?.end,session?.pauseUntil,phase,preview?.offset,retry]);
  useEffect(()=>()=>{if(hadNative.current)void import('@tauri-apps/api/core').then(({invoke})=>invoke('sync_final_focus',{endMs:0,pauseUntilMs:0})).catch(()=>{})},[]);

@@ -41,8 +41,8 @@ describe('Stitch source integration',()=>{
  it('describes the Windows tray behavior as available and removes obsolete browser wording',()=>{
   Object.defineProperty(window,'__TAURI_INTERNALS__',{value:{},configurable:true});
   try{const p=props();p.tab='settings';render(p);const startup=container.querySelector('[data-field="launchAtLogin"]') as HTMLInputElement;
-   expect(startup.disabled).toBe(false);expect(startup.closest('section')!.textContent).toContain('مع بدء ويندوز يعمل رفيق بجوار الساعة');expect(startup.closest('section')!.textContent).not.toMatch(/النسخة الأصلية|معاينة المتصفح|العمل في الخلفية والتصغير بجوار الساعة/);
-   expect(startup.closest('label')!.textContent).toBe('بدء رفيق مع ويندوز');
+   expect(startup.disabled).toBe(false);expect(startup.closest('section')!.textContent).toContain('عند تسجيل الدخول يعمل رفيق في شريط القوائم');expect(startup.closest('section')!.textContent).not.toMatch(/النسخة الأصلية|معاينة المتصفح|العمل في الخلفية والتصغير في شريط القوائم/);
+   expect(startup.closest('label')!.textContent).toBe('بدء رفيق عند تسجيل الدخول');
   }finally{delete (window as unknown as Record<string,unknown>).__TAURI_INTERNALS__}
  });
  it('edits mosque durations and prayer assignments in the mosque tab',()=>{
@@ -267,7 +267,7 @@ it('keeps the deferred current day unclassified before and after its review boun
  localStorage.removeItem('rafeeq.prayerReviewDeferred');
  const p=props(),fajr=p.today[0];p.now=new Date(+fajr.adhanAt-1);render(p);expect(container.querySelector<HTMLElement>('#prayerReturnPrompt')!.hidden).toBe(true);p.now=new Date(+fajr.adhanAt+60000);render({...p});const prompt=container.querySelector<HTMLElement>('#prayerReturnPrompt')!;expect(prompt.hidden).toBe(false);act(()=>prompt.querySelectorAll<HTMLButtonElement>('button')[1].click());p.now=new Date(+fajr.endsAt!);render({...p});expect(prompt.hidden).toBe(true);expect(container.querySelector('#prayerReview')!.textContent).not.toContain('ما صليتهاش');
 });
-it('uses Windows status instead of browser preview text in native mode',()=>{vi.stubGlobal('__TAURI_INTERNALS__',{});try{render(props());expect(container.querySelector('#runtimeStatus')!.textContent).toContain('نسخة ويندوز');expect(container.querySelector('#runtimeStatus')!.textContent).not.toContain('يتطلب بقاء الصفحة')}finally{vi.unstubAllGlobals()}});
+it('uses Windows status instead of browser preview text in native mode',()=>{vi.stubGlobal('__TAURI_INTERNALS__',{});try{render(props());expect(container.querySelector('#runtimeStatus')!.textContent).toContain('نسخة الماك');expect(container.querySelector('#runtimeStatus')!.textContent).not.toContain('يتطلب بقاء الصفحة')}finally{vi.unstubAllGlobals()}});
 
 it('clears and hides an empty reflection comment and restores it for the next text',()=>{
  const p=props();p.verse=['نص للتجربة','خاطرة من رفيق','تعليق للتجربة','thought','0'];render(p);const note=Array.from(container.querySelectorAll('span')).find(n=>n.textContent==='تعليق للتجربة')!;expect(note.parentElement!.hidden).toBe(false);render({...p,verse:['نص آخر','خاطرة من رفيق','','thought','0']});expect(note.textContent).toBe('');expect(note.parentElement!.hidden).toBe(true);render(p);expect(note.parentElement!.hidden).toBe(false);expect(note.textContent).toBe('تعليق للتجربة');

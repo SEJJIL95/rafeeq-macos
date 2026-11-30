@@ -28,12 +28,12 @@ export function initializeSettingsTabs(root:HTMLElement,access:()=>Access){
  privacy.querySelector(':scope > div > span')?.remove();
  const reset=q('#btn-reset');privacy.append(reset);
  const startup=q('[data-field="launchAtLogin"]').closest('label')!;
- const system=panelCard('تشغيل رفيق');system.append(startup);const info=document.createElement('p');info.className='settings-hint';info.textContent='__TAURI_INTERNALS__' in window?'مع بدء ويندوز يعمل رفيق بجوار الساعة. فتحه بنفسك يُظهر النافذة، وإغلاقها يُبقيه في الخلفية. لإنهائه اختر «خروج» من الأيقونة.':'بدء التشغيل والعمل بجوار الساعة متاحان في تطبيق ويندوز.';system.append(info);
+ const system=panelCard('تشغيل رفيق');system.append(startup);const info=document.createElement('p');info.className='settings-hint';info.textContent='__TAURI_INTERNALS__' in window?'عند تسجيل الدخول يعمل رفيق في شريط القوائم. فتحه بنفسك يُظهر النافذة، وإغلاقها يُبقيه في الخلفية. لإنهائه اختر «خروج» من الأيقونة.':'بدء التشغيل والعمل في شريط القوائم متاحان في تطبيق الماك.';system.append(info);
  system.append(coming('توفير الطاقة على البطارية','تقليل العمل غير الضروري مع الحفاظ على مواعيد التنبيه.'));
  pages[3].append(system);
  const additional=panelCard('ميزات مخططة');additional.append(coming('الضحى والسنن والأذكار','تذكيرات اختيارية بعد استقرار تجربة الصلاة الأساسية.'));pages[0].append(additional);
  const mosqueUpcoming=panelCard('تخصيص المسار لاحقًا');mosqueUpcoming.append(coming('التبكير لصلاة الجمعة','مهلة استعداد خاصة للجمعة قابلة للتخصيص.'),coming('مسجد العمل ومسجد الحي','اختيار المسجد تلقائيًا حسب أيام العمل والعطلات.'));pages[1].append(mosqueUpcoming);
- const work=panelCard('ميزات بيئة العمل');work.append(coming('مشاركة الشاشة والاجتماعات','تكييف التنبيه أثناء مشاركة الشاشة بعد اختبار تكامل Windows.'),coming('التأجيل أثناء المكالمات','تأجيل تلقائي محدود عند المكالمات، دون تجاوز وقت الاستعداد الأخير.'),coming('وضع عدم الإزعاج','تكامل اختياري مع إعدادات التركيز في Windows.'),coming('استراحات الشاشة','تذكيرات اختيارية لترك الشاشة خلال اليوم.'),coming('الورد اليومي','تخصيص الورد يأتي لاحقًا؛ تسجيلات الصلاة متاحة في صفحة الإحصائيات.'));pages[2].append(work);
+ const work=panelCard('ميزات بيئة العمل');work.append(coming('مشاركة الشاشة والاجتماعات','تكييف التنبيه أثناء مشاركة الشاشة بعد اختبارها على الماك.'),coming('التأجيل أثناء المكالمات','تأجيل تلقائي محدود عند المكالمات، دون تجاوز وقت الاستعداد الأخير.'),coming('وضع عدم الإزعاج','تكامل اختياري مع إعدادات التركيز في الماك.'),coming('استراحات الشاشة','تذكيرات اختيارية لترك الشاشة خلال اليوم.'),coming('الورد اليومي','تخصيص الورد يأتي لاحقًا؛ تسجيلات الصلاة متاحة في صفحة الإحصائيات.'));pages[2].append(work);
  const appearanceCard=panelCard('المظهر');pages[3].append(appearanceCard);
    const appearance=document.createElement('label');appearance.className='stitch-field';
    appearance.innerHTML='<span>مظهر رفيق</span><select aria-label="مظهر رفيق"><option value="light">فاتح</option><option value="dark">داكن</option></select>';
