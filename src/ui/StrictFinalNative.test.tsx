@@ -21,7 +21,7 @@ it('retries a failed native sync without reporting exhausted quota and recovers 
  try{
  await act(async()=>{root.render(<StrictFinalController config={config} plans={buildCompanionPlans(new Date(),config)} records={{}} recording={false} suspended={false} onRecord={()=>{}} onBlocking={()=>{}} onPreview={()=>{}} onMessage={()=>{}}/>);await vi.dynamicImportSettled()});
  await act(async()=>{await vi.advanceTimersByTimeAsync(2500);await vi.dynamicImportSettled()});
- expect(container.querySelector('.strict-final-error')!.textContent).toContain('ويندوز');expect(container.textContent).not.toContain('استُخدمت فرص اليوم');expect(container.querySelector('.strict-final-remaining')!.textContent).toContain('غير متاح');expect(JSON.parse(localStorage.getItem('rafeeq.strictFinalUsage')!)).toEqual([]);
+ expect(container.querySelector('.strict-final-error')!.textContent).toContain('الماك');expect(container.textContent).not.toContain('استُخدمت فرص اليوم');expect(container.querySelector('.strict-final-remaining')!.textContent).toContain('غير متاح');expect(JSON.parse(localStorage.getItem('rafeeq.strictFinalUsage')!)).toEqual([]);
  invoke.mockResolvedValue(undefined);await act(async()=>{container.querySelector<HTMLButtonElement>('.strict-final-error button')!.click();await vi.dynamicImportSettled()});expect(container.querySelector('.strict-final-error')).toBeNull();expect(container.querySelector<HTMLButtonElement>('.strict-final-open')!.disabled).toBe(false);
  }finally{await act(async()=>{root.unmount();await vi.dynamicImportSettled()});container.remove();localStorage.clear();vi.useRealTimers();vi.unstubAllGlobals();invoke.mockResolvedValue(undefined)}
 });

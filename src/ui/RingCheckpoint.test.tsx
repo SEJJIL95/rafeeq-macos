@@ -21,7 +21,7 @@ it('defers once, charges only preview quota, and never records prayer',async()=>
 });
 
 it('shows the actual native hide failure and stores its diagnostic stage',async()=>{
- invoke.mockRejectedValueOnce('native test failure');await act(async()=>container.querySelector<HTMLButtonElement>('footer button')!.click());await act(async()=>container.querySelector<HTMLButtonElement>('.emergency-confirm')!.click());expect(container.querySelector('[role=status]')!.textContent).toContain('ويندوز');expect(JSON.parse(localStorage.getItem('rafeeq.lastCheckpointError')!)).toMatchObject({stage:'native',detail:'native test failure',preview:true});
+ invoke.mockRejectedValueOnce('native test failure');await act(async()=>container.querySelector<HTMLButtonElement>('footer button')!.click());await act(async()=>container.querySelector<HTMLButtonElement>('.emergency-confirm')!.click());expect(container.querySelector('[role=status]')!.textContent).toContain('الماك');expect(JSON.parse(localStorage.getItem('rafeeq.lastCheckpointError')!)).toMatchObject({stage:'native',detail:'native test failure',preview:true});
 });
 it('can exit a later preview after previous preview opportunities were used',async()=>{
  localStorage.setItem('rafeeq.checkpointPreviewUsage',JSON.stringify([{at:Date.now(),key:'checkpoint:old1'},{at:Date.now(),key:'checkpoint:old2'}]));await act(async()=>container.querySelector<HTMLButtonElement>('footer button')!.click());await act(async()=>container.querySelector<HTMLButtonElement>('.emergency-confirm')!.click());expect(container.querySelector('[role=status]')).toBeNull();expect(invoke).toHaveBeenCalledWith('set_ring_checkpoint',{visible:false});expect(localStorage.getItem('rafeeq.strictFinalUsage')).toBeNull();
