@@ -26,8 +26,26 @@ fn sync_covers(app: &AppHandle, main: &tauri::WebviewWindow, active: bool) -> ta
       .background_color(tauri::window::Color(15, 25, 22, 255)).build()?,
     };
     wanted.insert(label);
+    #[cfg(target_os = "macos")]
+    {
+     // Monitor geometry uses the destination display's scale, which may differ
+     // from the scale of a newly created window on the primary display.
+     let scale = monitor.scale_factor();
+     let position = monitor.position().to_logical::<f64>(scale);
+     let size = monitor.size().to_logical::<f64>(scale);
+     let current_scale = cover.scale_factor()?;
+     if cover.outer_position()?.to_logical::<f64>(current_scale) != position {
+      cover.set_position(position)?;
+     }
+     if cover.inner_size()?.to_logical::<f64>(current_scale) != size {
+      cover.set_size(size)?;
+     }
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
     if cover.outer_position()? != *monitor.position() { cover.set_position(*monitor.position())?; }
     if cover.inner_size()? != *monitor.size() { cover.set_size(*monitor.size())?; }
+    }
     if !cover.is_visible()? { cover.show()?; }
    }
   }
@@ -63,10 +81,16 @@ fn apply(app:&AppHandle,state:&FinalFocusState)->Result<(),String>{
   window.show().map_err(|e|e.to_string())?;
   window.unminimize().map_err(|e|e.to_string())?;
   window.set_always_on_top(true).map_err(|e|e.to_string())?;
+  #[cfg(target_os = "macos")]
+  window.set_simple_fullscreen(true).map_err(|e|e.to_string())?;
+  #[cfg(not(target_os = "macos"))]
   window.set_fullscreen(true).map_err(|e|e.to_string())?;
   window.set_focus().map_err(|e|e.to_string())?;
   sync_covers(app,&window,true).map_err(|e|e.to_string())?;
  } else {
+  #[cfg(target_os = "macos")]
+  window.set_simple_fullscreen(false).map_err(|e|e.to_string())?;
+  #[cfg(not(target_os = "macos"))]
   window.set_fullscreen(false).map_err(|e|e.to_string())?;
   window.set_always_on_top(false).map_err(|e|e.to_string())?;
   if phase==1 {
